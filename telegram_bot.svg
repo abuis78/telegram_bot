@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="bg" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#37AEE2"/>
+      <stop offset="1" stop-color="#1E96C8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="110" fill="url(#bg)"/>
+  <path d="M65 120 L98 148 L175 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M98 148 L98 175 L118 155" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="120" y="215" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="18" font-weight="bold">Telegram Bot</text>
+</svg>

@@ -1,0 +1,79 @@
+{% load phantom_tags %}
+
+<style>
+.tg-messages-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+}
+.tg-messages-table th {
+    background: #2a2a3e;
+    color: #e0e0e0;
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 2px solid #444;
+    font-weight: 600;
+}
+.tg-messages-table td {
+    padding: 6px 12px;
+    border-bottom: 1px solid #333;
+    color: #ccc;
+    vertical-align: top;
+}
+.tg-messages-table tr:hover td {
+    background: #1e1e2e;
+}
+.tg-from {
+    font-weight: 600;
+    color: #5dade2;
+    white-space: nowrap;
+}
+.tg-text {
+    max-width: 500px;
+    word-wrap: break-word;
+}
+.tg-meta {
+    color: #888;
+    font-size: 11px;
+    white-space: nowrap;
+}
+.tg-summary {
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    color: #aaa;
+    font-size: 12px;
+}
+</style>
+
+{% for result in results %}
+<div class="tg-summary">
+    Total messages: {{ result.summary.total_messages }}
+</div>
+<table class="tg-messages-table">
+    <thead>
+        <tr>
+            <th>From</th>
+            <th>Message</th>
+            <th>Date</th>
+            <th>Msg ID</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for msg in result.data %}
+        <tr>
+            <td class="tg-from">{{ msg.from_user }}</td>
+            <td class="tg-text">{{ msg.text }}</td>
+            <td class="tg-meta">{{ msg.date }}</td>
+            <td class="tg-meta">{{ msg.message_id }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" style="text-align:center; color:#888; padding:20px;">
+                No messages found
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endfor %}

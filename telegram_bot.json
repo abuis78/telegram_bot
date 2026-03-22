@@ -1,0 +1,1141 @@
+{
+    "appid": "a3f7c2e1-8b4d-4f6a-9e2c-1d5b8a3f7c2e",
+    "name": "Telegram Bot",
+    "description": "Interact with Telegram Bot API \u2014 send messages, manage groups, poll users, retrieve chat history, and more",
+    "publisher": "Andreas Buis",
+    "package_name": "phantom_telegram_bot",
+    "type": "generic",
+    "license": "Copyright 2025 Andreas Buis",
+    "app_version": "1.0.0",
+    "product_vendor": "Telegram",
+    "product_name": "Telegram Bot API",
+    "product_version_regex": ".*",
+    "min_phantom_version": "6.0.0",
+    "python_version": "3.13",
+    "logo": "telegram_bot.svg",
+    "logo_dark": "telegram_bot_dark.svg",
+    "contributors": [
+        {
+            "name": "Andreas Buis"
+        },
+        {
+            "name": "Created with Claude, model claude-sonnet-4-6"
+        }
+    ],
+    "pip3_dependencies": {
+        "pypi": [
+            {
+                "module": "requests"
+            }
+        ]
+    },
+    "configuration": {
+        "bot_token": {
+            "description": "Telegram Bot API Token (from @BotFather)",
+            "data_type": "password",
+            "required": true,
+            "order": 0
+        },
+        "default_chat_id": {
+            "description": "Default Chat ID for notifications (optional, can be overridden per action)",
+            "data_type": "string",
+            "required": false,
+            "order": 1
+        },
+        "timeout": {
+            "description": "API request timeout in seconds (default: 30)",
+            "data_type": "numeric",
+            "required": false,
+            "order": 2
+        }
+    },
+    "actions": [
+        {
+            "action": "test connectivity",
+            "identifier": "test_connectivity",
+            "description": "Validates the Bot Token by calling getMe and returns bot information",
+            "type": "test",
+            "read_only": true,
+            "parameters": {},
+            "output": [],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "send message",
+            "identifier": "send_message",
+            "description": "Send a text message to a Telegram chat, group, or channel",
+            "type": "generic",
+            "read_only": false,
+            "parameters": {
+                "chat_id": {
+                    "description": "Target chat ID, group ID, or @channel_username",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 0
+                },
+                "message": {
+                    "description": "Message text to send (supports Markdown or HTML)",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 1
+                },
+                "parse_mode": {
+                    "description": "Message formatting: MarkdownV2, HTML, or empty for plain text",
+                    "data_type": "string",
+                    "required": false,
+                    "order": 2,
+                    "value_list": [
+                        "",
+                        "MarkdownV2",
+                        "HTML"
+                    ]
+                },
+                "disable_notification": {
+                    "description": "Send message silently (no notification sound)",
+                    "data_type": "boolean",
+                    "required": false,
+                    "order": 3,
+                    "default": false
+                },
+                "reply_to_message_id": {
+                    "description": "Message ID to reply to (optional)",
+                    "data_type": "numeric",
+                    "required": false,
+                    "order": 4
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.message_id",
+                    "data_type": "numeric",
+                    "column_name": "Message ID",
+                    "column_order": 0
+                },
+                {
+                    "data_path": "action_result.data.*.chat_id",
+                    "data_type": "string",
+                    "column_name": "Chat ID",
+                    "column_order": 1
+                },
+                {
+                    "data_path": "action_result.data.*.date",
+                    "data_type": "string",
+                    "column_name": "Timestamp",
+                    "column_order": 2
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "send document",
+            "identifier": "send_document",
+            "description": "Send a file from the SOAR Vault to a Telegram chat",
+            "type": "generic",
+            "read_only": false,
+            "parameters": {
+                "chat_id": {
+                    "description": "Target chat ID",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 0
+                },
+                "vault_id": {
+                    "description": "SOAR Vault ID of the file to send",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 1,
+                    "contains": [
+                        "vault id"
+                    ]
+                },
+                "caption": {
+                    "description": "Caption for the document (optional)",
+                    "data_type": "string",
+                    "required": false,
+                    "order": 2
+                },
+                "parse_mode": {
+                    "description": "Caption formatting: MarkdownV2, HTML, or empty",
+                    "data_type": "string",
+                    "required": false,
+                    "order": 3,
+                    "value_list": [
+                        "",
+                        "MarkdownV2",
+                        "HTML"
+                    ]
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.message_id",
+                    "data_type": "numeric",
+                    "column_name": "Message ID",
+                    "column_order": 0
+                },
+                {
+                    "data_path": "action_result.data.*.file_id",
+                    "data_type": "string",
+                    "column_name": "File ID",
+                    "column_order": 1
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "send photo",
+            "identifier": "send_photo",
+            "description": "Send an image from the SOAR Vault to a Telegram chat",
+            "type": "generic",
+            "read_only": false,
+            "parameters": {
+                "chat_id": {
+                    "description": "Target chat ID",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 0
+                },
+                "vault_id": {
+                    "description": "SOAR Vault ID of the image to send",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 1,
+                    "contains": [
+                        "vault id"
+                    ]
+                },
+                "caption": {
+                    "description": "Caption for the photo (optional)",
+                    "data_type": "string",
+                    "required": false,
+                    "order": 2
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.message_id",
+                    "data_type": "numeric",
+                    "column_name": "Message ID",
+                    "column_order": 0
+                },
+                {
+                    "data_path": "action_result.data.*.photo_file_id",
+                    "data_type": "string",
+                    "column_name": "Photo File ID",
+                    "column_order": 1
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "get messages",
+            "identifier": "get_messages",
+            "description": "Retrieve recent messages from a chat using getUpdates (bot must be in chat)",
+            "type": "investigate",
+            "read_only": true,
+            "parameters": {
+                "chat_id": {
+                    "description": "Chat ID to filter messages for (optional \u2014 returns all if empty)",
+                    "data_type": "string",
+                    "required": false,
+                    "order": 0
+                },
+                "limit": {
+                    "description": "Maximum number of messages to retrieve (1-100, default 10)",
+                    "data_type": "numeric",
+                    "required": false,
+                    "order": 1
+                },
+                "offset": {
+                    "description": "Update offset for pagination (optional)",
+                    "data_type": "numeric",
+                    "required": false,
+                    "order": 2
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.update_id",
+                    "data_type": "numeric",
+                    "column_name": "Update ID",
+                    "column_order": 0
+                },
+                {
+                    "data_path": "action_result.data.*.message_id",
+                    "data_type": "numeric",
+                    "column_name": "Message ID",
+                    "column_order": 1
+                },
+                {
+                    "data_path": "action_result.data.*.from_user",
+                    "data_type": "string",
+                    "column_name": "From",
+                    "column_order": 2
+                },
+                {
+                    "data_path": "action_result.data.*.text",
+                    "data_type": "string",
+                    "column_name": "Text",
+                    "column_order": 3
+                },
+                {
+                    "data_path": "action_result.data.*.date",
+                    "data_type": "string",
+                    "column_name": "Date",
+                    "column_order": 4
+                }
+            ],
+            "render": {
+                "type": "custom",
+                "view": "telegram_bot_view.display_get_messages"
+            },
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "create group",
+            "identifier": "create_group",
+            "description": "Create a new Telegram group with the bot and specified members (requires bot to initiate createNewStickerSet workaround or use supergroup upgrade)",
+            "type": "generic",
+            "read_only": false,
+            "parameters": {
+                "title": {
+                    "description": "Group name/title",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 0
+                },
+                "user_ids": {
+                    "description": "Comma-separated list of user IDs to invite",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 1
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.chat_id",
+                    "data_type": "string",
+                    "column_name": "Chat ID",
+                    "column_order": 0
+                },
+                {
+                    "data_path": "action_result.data.*.title",
+                    "data_type": "string",
+                    "column_name": "Title",
+                    "column_order": 1
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "get chat info",
+            "identifier": "get_chat_info",
+            "description": "Get detailed information about a chat, group, or channel",
+            "type": "investigate",
+            "read_only": true,
+            "parameters": {
+                "chat_id": {
+                    "description": "Chat ID or @username",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 0
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.id",
+                    "data_type": "numeric",
+                    "column_name": "Chat ID",
+                    "column_order": 0
+                },
+                {
+                    "data_path": "action_result.data.*.type",
+                    "data_type": "string",
+                    "column_name": "Type",
+                    "column_order": 1
+                },
+                {
+                    "data_path": "action_result.data.*.title",
+                    "data_type": "string",
+                    "column_name": "Title",
+                    "column_order": 2
+                },
+                {
+                    "data_path": "action_result.data.*.member_count",
+                    "data_type": "numeric",
+                    "column_name": "Members",
+                    "column_order": 3
+                },
+                {
+                    "data_path": "action_result.data.*.description",
+                    "data_type": "string",
+                    "column_name": "Description",
+                    "column_order": 4
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "get chat members",
+            "identifier": "get_chat_members",
+            "description": "Get the member count of a chat (detailed member list requires admin rights)",
+            "type": "investigate",
+            "read_only": true,
+            "parameters": {
+                "chat_id": {
+                    "description": "Chat ID or @username",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 0
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.member_count",
+                    "data_type": "numeric",
+                    "column_name": "Member Count",
+                    "column_order": 0
+                },
+                {
+                    "data_path": "action_result.data.*.chat_id",
+                    "data_type": "string",
+                    "column_name": "Chat ID",
+                    "column_order": 1
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "send poll",
+            "identifier": "send_poll",
+            "description": "Send a poll or quiz to a Telegram chat",
+            "type": "generic",
+            "read_only": false,
+            "parameters": {
+                "chat_id": {
+                    "description": "Target chat ID",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 0
+                },
+                "question": {
+                    "description": "Poll question text",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 1
+                },
+                "options": {
+                    "description": "Comma-separated poll options (2-10 options)",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 2
+                },
+                "is_anonymous": {
+                    "description": "Whether the poll is anonymous (default: true)",
+                    "data_type": "boolean",
+                    "required": false,
+                    "order": 3,
+                    "default": true
+                },
+                "poll_type": {
+                    "description": "Poll type: regular or quiz",
+                    "data_type": "string",
+                    "required": false,
+                    "order": 4,
+                    "value_list": [
+                        "regular",
+                        "quiz"
+                    ],
+                    "default": "regular"
+                },
+                "correct_option_id": {
+                    "description": "0-based index of the correct answer (required for quiz type)",
+                    "data_type": "numeric",
+                    "required": false,
+                    "order": 5
+                },
+                "allows_multiple_answers": {
+                    "description": "Allow multiple answers (regular polls only)",
+                    "data_type": "boolean",
+                    "required": false,
+                    "order": 6,
+                    "default": false
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.message_id",
+                    "data_type": "numeric",
+                    "column_name": "Message ID",
+                    "column_order": 0
+                },
+                {
+                    "data_path": "action_result.data.*.poll_id",
+                    "data_type": "string",
+                    "column_name": "Poll ID",
+                    "column_order": 1
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "delete message",
+            "identifier": "delete_message",
+            "description": "Delete a message from a chat (bot must have delete permissions)",
+            "type": "correct",
+            "read_only": false,
+            "parameters": {
+                "chat_id": {
+                    "description": "Chat ID where the message exists",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 0
+                },
+                "message_id": {
+                    "description": "ID of the message to delete",
+                    "data_type": "numeric",
+                    "required": true,
+                    "order": 1
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.deleted",
+                    "data_type": "boolean",
+                    "column_name": "Deleted",
+                    "column_order": 0
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "edit message",
+            "identifier": "edit_message",
+            "description": "Edit an existing message sent by the bot",
+            "type": "generic",
+            "read_only": false,
+            "parameters": {
+                "chat_id": {
+                    "description": "Chat ID where the message exists",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 0
+                },
+                "message_id": {
+                    "description": "ID of the message to edit",
+                    "data_type": "numeric",
+                    "required": true,
+                    "order": 1
+                },
+                "new_text": {
+                    "description": "New message text",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 2
+                },
+                "parse_mode": {
+                    "description": "Message formatting: MarkdownV2, HTML, or empty",
+                    "data_type": "string",
+                    "required": false,
+                    "order": 3,
+                    "value_list": [
+                        "",
+                        "MarkdownV2",
+                        "HTML"
+                    ]
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.message_id",
+                    "data_type": "numeric",
+                    "column_name": "Message ID",
+                    "column_order": 0
+                },
+                {
+                    "data_path": "action_result.data.*.edited",
+                    "data_type": "boolean",
+                    "column_name": "Edited",
+                    "column_order": 1
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "forward message",
+            "identifier": "forward_message",
+            "description": "Forward a message from one chat to another",
+            "type": "generic",
+            "read_only": false,
+            "parameters": {
+                "from_chat_id": {
+                    "description": "Source chat ID",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 0
+                },
+                "to_chat_id": {
+                    "description": "Destination chat ID",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 1
+                },
+                "message_id": {
+                    "description": "ID of the message to forward",
+                    "data_type": "numeric",
+                    "required": true,
+                    "order": 2
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.message_id",
+                    "data_type": "numeric",
+                    "column_name": "New Message ID",
+                    "column_order": 0
+                },
+                {
+                    "data_path": "action_result.data.*.forwarded_from",
+                    "data_type": "string",
+                    "column_name": "Forwarded From",
+                    "column_order": 1
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "pin message",
+            "identifier": "pin_message",
+            "description": "Pin a message in a chat (bot must be admin)",
+            "type": "generic",
+            "read_only": false,
+            "parameters": {
+                "chat_id": {
+                    "description": "Chat ID",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 0
+                },
+                "message_id": {
+                    "description": "Message ID to pin",
+                    "data_type": "numeric",
+                    "required": true,
+                    "order": 1
+                },
+                "disable_notification": {
+                    "description": "Pin silently without notification",
+                    "data_type": "boolean",
+                    "required": false,
+                    "order": 2,
+                    "default": false
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.pinned",
+                    "data_type": "boolean",
+                    "column_name": "Pinned",
+                    "column_order": 0
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "unpin message",
+            "identifier": "unpin_message",
+            "description": "Unpin a message or all pinned messages in a chat",
+            "type": "generic",
+            "read_only": false,
+            "parameters": {
+                "chat_id": {
+                    "description": "Chat ID",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 0
+                },
+                "message_id": {
+                    "description": "Message ID to unpin (leave empty to unpin all)",
+                    "data_type": "numeric",
+                    "required": false,
+                    "order": 1
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.unpinned",
+                    "data_type": "boolean",
+                    "column_name": "Unpinned",
+                    "column_order": 0
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "set chat title",
+            "identifier": "set_chat_title",
+            "description": "Change the title of a group or channel (bot must be admin)",
+            "type": "generic",
+            "read_only": false,
+            "parameters": {
+                "chat_id": {
+                    "description": "Chat ID",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 0
+                },
+                "title": {
+                    "description": "New chat title (1-128 characters)",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 1
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.success",
+                    "data_type": "boolean",
+                    "column_name": "Success",
+                    "column_order": 0
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "set chat description",
+            "identifier": "set_chat_description",
+            "description": "Change the description of a group or channel",
+            "type": "generic",
+            "read_only": false,
+            "parameters": {
+                "chat_id": {
+                    "description": "Chat ID",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 0
+                },
+                "description": {
+                    "description": "New description (0-255 characters, empty to remove)",
+                    "data_type": "string",
+                    "required": false,
+                    "order": 1
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.success",
+                    "data_type": "boolean",
+                    "column_name": "Success",
+                    "column_order": 0
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "ban user",
+            "identifier": "ban_user",
+            "description": "Ban a user from a group or channel (bot must be admin)",
+            "type": "contain",
+            "read_only": false,
+            "parameters": {
+                "chat_id": {
+                    "description": "Chat ID of the group/channel",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 0
+                },
+                "user_id": {
+                    "description": "User ID to ban",
+                    "data_type": "numeric",
+                    "required": true,
+                    "order": 1
+                },
+                "until_date": {
+                    "description": "Unix timestamp for temp ban (0 or empty = permanent)",
+                    "data_type": "numeric",
+                    "required": false,
+                    "order": 2
+                },
+                "revoke_messages": {
+                    "description": "Delete all messages from the banned user",
+                    "data_type": "boolean",
+                    "required": false,
+                    "order": 3,
+                    "default": false
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.banned",
+                    "data_type": "boolean",
+                    "column_name": "Banned",
+                    "column_order": 0
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "unban user",
+            "identifier": "unban_user",
+            "description": "Unban a previously banned user",
+            "type": "correct",
+            "read_only": false,
+            "parameters": {
+                "chat_id": {
+                    "description": "Chat ID",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 0
+                },
+                "user_id": {
+                    "description": "User ID to unban",
+                    "data_type": "numeric",
+                    "required": true,
+                    "order": 1
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.unbanned",
+                    "data_type": "boolean",
+                    "column_name": "Unbanned",
+                    "column_order": 0
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "get webhook info",
+            "identifier": "get_webhook_info",
+            "description": "Get current webhook status and configuration",
+            "type": "investigate",
+            "read_only": true,
+            "parameters": {},
+            "output": [
+                {
+                    "data_path": "action_result.data.*.url",
+                    "data_type": "string",
+                    "column_name": "Webhook URL",
+                    "column_order": 0
+                },
+                {
+                    "data_path": "action_result.data.*.has_custom_certificate",
+                    "data_type": "boolean",
+                    "column_name": "Custom Cert",
+                    "column_order": 1
+                },
+                {
+                    "data_path": "action_result.data.*.pending_update_count",
+                    "data_type": "numeric",
+                    "column_name": "Pending Updates",
+                    "column_order": 2
+                },
+                {
+                    "data_path": "action_result.data.*.last_error_message",
+                    "data_type": "string",
+                    "column_name": "Last Error",
+                    "column_order": 3
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "set webhook",
+            "identifier": "set_webhook",
+            "description": "Set or remove the webhook URL for receiving updates",
+            "type": "generic",
+            "read_only": false,
+            "parameters": {
+                "url": {
+                    "description": "Webhook URL (HTTPS required). Leave empty to remove webhook.",
+                    "data_type": "string",
+                    "required": false,
+                    "order": 0
+                },
+                "allowed_updates": {
+                    "description": "Comma-separated update types to receive (e.g. message,callback_query). Empty = all.",
+                    "data_type": "string",
+                    "required": false,
+                    "order": 1
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.success",
+                    "data_type": "boolean",
+                    "column_name": "Success",
+                    "column_order": 0
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "send alert",
+            "identifier": "send_alert",
+            "description": "Send a formatted security alert message with severity and IOC details to a Telegram chat",
+            "type": "generic",
+            "read_only": false,
+            "parameters": {
+                "chat_id": {
+                    "description": "Target chat ID (uses default if empty)",
+                    "data_type": "string",
+                    "required": false,
+                    "order": 0
+                },
+                "severity": {
+                    "description": "Alert severity level",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 1,
+                    "value_list": [
+                        "critical",
+                        "high",
+                        "medium",
+                        "low",
+                        "informational"
+                    ]
+                },
+                "title": {
+                    "description": "Alert title/headline",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 2
+                },
+                "description": {
+                    "description": "Alert description with details",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 3
+                },
+                "ioc_type": {
+                    "description": "IOC type (ip, domain, hash, url, email, other)",
+                    "data_type": "string",
+                    "required": false,
+                    "order": 4,
+                    "value_list": [
+                        "ip",
+                        "domain",
+                        "hash",
+                        "url",
+                        "email",
+                        "other"
+                    ]
+                },
+                "ioc_value": {
+                    "description": "The actual IOC value",
+                    "data_type": "string",
+                    "required": false,
+                    "order": 5
+                },
+                "source": {
+                    "description": "Alert source system (e.g. Splunk ES, CrowdStrike)",
+                    "data_type": "string",
+                    "required": false,
+                    "order": 6
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.message_id",
+                    "data_type": "numeric",
+                    "column_name": "Message ID",
+                    "column_order": 0
+                },
+                {
+                    "data_path": "action_result.data.*.chat_id",
+                    "data_type": "string",
+                    "column_name": "Chat ID",
+                    "column_order": 1
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "ask question",
+            "identifier": "ask_question",
+            "description": "Send a question with inline keyboard buttons and wait for user response (callback query)",
+            "type": "generic",
+            "read_only": false,
+            "parameters": {
+                "chat_id": {
+                    "description": "Target chat ID",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 0
+                },
+                "question": {
+                    "description": "Question text to display",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 1
+                },
+                "options": {
+                    "description": "Comma-separated answer options (rendered as inline buttons)",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 2
+                },
+                "timeout_seconds": {
+                    "description": "Seconds to wait for a response (default: 300 = 5 minutes)",
+                    "data_type": "numeric",
+                    "required": false,
+                    "order": 3,
+                    "default": 300
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.message_id",
+                    "data_type": "numeric",
+                    "column_name": "Message ID",
+                    "column_order": 0
+                },
+                {
+                    "data_path": "action_result.data.*.response",
+                    "data_type": "string",
+                    "column_name": "Response",
+                    "column_order": 1
+                },
+                {
+                    "data_path": "action_result.data.*.responder_id",
+                    "data_type": "numeric",
+                    "column_name": "Responder ID",
+                    "column_order": 2
+                },
+                {
+                    "data_path": "action_result.data.*.responder_name",
+                    "data_type": "string",
+                    "column_name": "Responder",
+                    "column_order": 3
+                },
+                {
+                    "data_path": "action_result.data.*.timed_out",
+                    "data_type": "boolean",
+                    "column_name": "Timed Out",
+                    "column_order": 4
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "get user info",
+            "identifier": "get_user_info",
+            "description": "Get profile information for a chat member",
+            "type": "investigate",
+            "read_only": true,
+            "parameters": {
+                "chat_id": {
+                    "description": "Chat ID where the user is a member",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 0
+                },
+                "user_id": {
+                    "description": "User ID to look up",
+                    "data_type": "numeric",
+                    "required": true,
+                    "order": 1
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.user_id",
+                    "data_type": "numeric",
+                    "column_name": "User ID",
+                    "column_order": 0
+                },
+                {
+                    "data_path": "action_result.data.*.username",
+                    "data_type": "string",
+                    "column_name": "Username",
+                    "column_order": 1
+                },
+                {
+                    "data_path": "action_result.data.*.first_name",
+                    "data_type": "string",
+                    "column_name": "First Name",
+                    "column_order": 2
+                },
+                {
+                    "data_path": "action_result.data.*.status",
+                    "data_type": "string",
+                    "column_name": "Status",
+                    "column_order": 3
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "leave chat",
+            "identifier": "leave_chat",
+            "description": "Make the bot leave a group or channel",
+            "type": "generic",
+            "read_only": false,
+            "parameters": {
+                "chat_id": {
+                    "description": "Chat ID to leave",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 0
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.left",
+                    "data_type": "boolean",
+                    "column_name": "Left",
+                    "column_order": 0
+                }
+            ],
+            "versions": "EQ(*)"
+        },
+        {
+            "action": "create invite link",
+            "identifier": "create_invite_link",
+            "description": "Create an invite link for a group or channel",
+            "type": "generic",
+            "read_only": false,
+            "parameters": {
+                "chat_id": {
+                    "description": "Chat ID",
+                    "data_type": "string",
+                    "required": true,
+                    "order": 0
+                },
+                "name": {
+                    "description": "Invite link name/label (optional)",
+                    "data_type": "string",
+                    "required": false,
+                    "order": 1
+                },
+                "expire_date": {
+                    "description": "Unix timestamp when link expires (optional)",
+                    "data_type": "numeric",
+                    "required": false,
+                    "order": 2
+                },
+                "member_limit": {
+                    "description": "Maximum number of users that can join (1-99999, optional)",
+                    "data_type": "numeric",
+                    "required": false,
+                    "order": 3
+                }
+            },
+            "output": [
+                {
+                    "data_path": "action_result.data.*.invite_link",
+                    "data_type": "string",
+                    "column_name": "Invite Link",
+                    "column_order": 0
+                },
+                {
+                    "data_path": "action_result.data.*.name",
+                    "data_type": "string",
+                    "column_name": "Name",
+                    "column_order": 1
+                }
+            ],
+            "versions": "EQ(*)"
+        }
+    ],
+    "main_module": "telegram_bot_connector.py"
+}
